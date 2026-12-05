@@ -55,3 +55,45 @@ prices and totals are calculated correctly.
 | Automation library | Selenium WebDriver 4.x (added to pom.xml later) |
 | IDE | IntelliJ IDEA 2025.1.2 (Community Edition) |
 | Version control | Git 2.50.0 and GitHub |
+
+## 4. Test Types
+
+| Test Type | Why We Use It | SauceDemo Example |
+|---|---|---|
+| Smoke | Quick check that the main flow works before deeper testing | Login, view products, add to cart, open checkout |
+| Functional | Checks that each feature does what it should | Sorting by price (low to high) orders the products correctly; Reset App State clears the cart |
+| Positive | Confirms that valid data gives the expected result | standard_user with the shared password logs in and opens the products page |
+| Negative | Confirms that invalid data is rejected with the correct message | A wrong password shows "Epic sadface: Username and password do not match any user in this service" |
+| Regression | Re-runs old tests after a change to check nothing else broke | Re-run all login and cart tests after any change; automation suits this well |
+| Boundary Value | Tests at the edges of the allowed range | Cart with 0 items, 1 item and all 6 items |
+| Equivalence Partitioning | Groups inputs that behave the same, then tests one from each group | Login groups: valid user, locked-out user, wrong password |
+| Exploratory | Learns the application while testing, without a script | Exploring every menu item, all demo accounts and a full purchase to learn the real behaviour |
+
+## 5. Entry and Exit Criteria
+
+### Entry Criteria
+
+- SauceDemo is reachable in the browser
+- Test plan is written and committed to GitHub
+- Java, Maven, Git, IntelliJ and Firefox are installed and working
+- Demo accounts shown on the login page are available
+- Test cases are written before execution starts
+
+### Exit Criteria
+
+- All planned test cases are executed and the results are recorded
+- Every failed test has either a bug report or a written explanation
+- The main flow (login, add to cart, checkout, order confirmation) has been tested to the end
+- The test summary report is written
+- All documents and results are pushed to GitHub
+
+## 6. Risks and Mitigation
+
+| Risk | Mitigation |
+|---|---|
+| SauceDemo is down or slow | Retry later, record the date and time, and mark the test as Blocked instead of Failed |
+| Laptop has 8 GB RAM and may become slow | Close other programs, run one browser at a time, and avoid virtual machines |
+| Firefox (Windows Store install) may not work with Selenium | Check this early in Phase 2; if it fails, use Edge and update the Test Environment section |
+| The demo site's behaviour or look may change | Record the date of each observation and re-check expected results before every test run |
+| Unstable internet causes tests to fail for the wrong reason | Check the connection first and re-run a failed test before reporting it as a bug |
+| Demo accounts that behave oddly on purpose are mistaken for real bugs | Keep them out of scope and only report a bug after re-testing it |
